@@ -1,5 +1,5 @@
 """
-BLS Spain (Egypt) appointment watcher - notify only.
+Firoo BLS - BLS Spain (Egypt) appointment watcher - notify only.
 
 What it does: every CHECK_EVERY_MIN minutes it opens the BLS site in a real
 visible Chrome window (saved profile), and for each category you listed reads
@@ -27,8 +27,8 @@ SUB_TYPE = "Schengen Visa"
 CATEGORIES = ["Normal", "Prime Time"]   # Premium is a paid lounge: add only if you want it
 BASE = "https://egypt.blsspainglobal.com"
 BOOK_URL = BASE + "/Global/bls/visatypeverification"
-PROFILE_DIR = os.path.join(os.path.expanduser("~"), ".bls_watch_profile")
-LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bls_watch.log")
+PROFILE_DIR = os.path.join(os.path.expanduser("~"), ".firoo_bls_profile")
+LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "firoo_bls.log")
 
 TG_TOKEN = os.environ.get("TG_BOT_TOKEN", "")   # optional: Telegram bot token
 TG_CHAT = os.environ.get("TG_CHAT_ID", "")      # optional: your chat id
@@ -67,7 +67,7 @@ def body_text(page):
 
 def wait_for_human(page, why):
     """Stop and ask the user to finish a step by hand. Gives up after 15 min."""
-    notify("BLS watcher needs you", why)
+    notify("Firoo BLS needs you", why)
     end = time.time() + 15 * 60
     while time.time() < end:
         time.sleep(5)
@@ -127,7 +127,7 @@ def main():
         ctx = p.chromium.launch_persistent_context(PROFILE_DIR, channel="chrome", headless=False)
         page = ctx.pages[0] if ctx.pages else ctx.new_page()
         page.goto(BASE + "/Global/account/login")
-        notify("BLS watcher started", "If you are not logged in, log in by hand in the window (email, number grid, password). Then leave it open.")
+        notify("Firoo BLS started", "If you are not logged in, log in by hand in the window (email, number grid, password). Then leave it open.")
         while True:
             if not in_active_hours():
                 time.sleep(600); continue
@@ -139,13 +139,13 @@ def main():
                         r = f"ERROR {type(e).__name__}"
                     log(f"{loc} / {cat}: {r}")
                     if r == "MAYBE_SLOTS":
-                        notify("BLS: possible appointment!", f"{loc} / {cat}. Open the window and check now. The script will not book.")
+                        notify("Firoo BLS: possible appointment!", f"{loc} / {cat}. Open the window and check now. The script will not book.")
                     elif r == "RATE_LIMITED":
-                        notify("BLS rate limit - watcher stopped", "BLS says too many requests. Stopped on purpose. Wait a few hours before running again.")
+                        notify("Firoo BLS - rate limit, stopped", "BLS says too many requests. Stopped on purpose. Wait a few hours before running again.")
                         ctx.close(); return
                     elif r in ("NEED_LOGIN", "NEED_HUMAN"):
                         if not wait_for_human(page, "Log in / finish the number-grid in the open BLS window."):
-                            notify("BLS watcher stopped", "Nobody finished the login in 15 minutes.")
+                            notify("Firoo BLS stopped", "Nobody finished the login in 15 minutes.")
                             ctx.close(); return
                     time.sleep(random.randint(20, 40))   # pause between categories
             time.sleep((CHECK_EVERY_MIN + random.randint(-JITTER_MIN, JITTER_MIN)) * 60)
