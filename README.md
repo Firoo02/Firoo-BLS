@@ -1,4 +1,4 @@
-# BLS Radar (رادار مواعيد BLS)
+# Firoo BLS (أداة مواعيد BLS)
 
 > أداة شخصية غير رسمية، ولا علاقة لها بشركة BLS International.
 > بتنبّهك بس: ما بتحجزش، وما بتحلّش شبكة الأرقام ولا بتتخطى أي حماية، وبتقف لوحدها لو الموقع قال "Too Many Requests".
@@ -20,10 +20,10 @@
    ```
 
 ### التشغيل
-1. اكتب: `python bls_watch.py`
+1. اكتب: `python firoo_bls.py`
 2. هيفتح شباك كروم على موقع BLS. سجّل دخول بحسابك إنت بإيدك (الإيميل، شبكة الأرقام، الباسورد). الباسورد عمره ما بيتكتب في أي ملف. الجلسة بتتحفظ في فولدر المستخدم بتاعك على الجهاز.
 3. سيب الشباك مفتوح وسيب الجهاز شغال. الأداة هتفحص لوحدها.
-4. ملف `bls_watch.log` جنب السكريبت بيسجل كل فحص.
+4. ملف `firoo_bls.log` جنب السكريبت بيسجل كل فحص.
 
 ### التنبيهات
 - لو الصفحة ما قالتش "No Appointments Available": صوت صفير، وإشعار على ويندوز، ورسالة تيليجرام لو ظبطتها. افتح الشباك وشوف بنفسك، الأداة ما بتحجزش. ولو حصل حجز فالموقع هيبعت إيميل لازم تضغط فيه "قبول".
@@ -41,7 +41,7 @@
 4. اقفل cmd وافتحه من جديد قبل ما تشغل الأداة.
 
 ### تغيير المواقع والفئات
-افتح `bls_watch.py` بأي محرر نصوص. في أول الملف هتلاقي:
+افتح `firoo_bls.py` بأي محرر نصوص. في أول الملف هتلاقي:
 - `LOCATIONS`: المدن، مثلًا `["Cairo"]` بس أو `["Cairo", "Alexandria"]`.
 - `CATEGORIES`: الفئات، مثلًا `["Normal", "Prime Time"]`. فئة `Premium` ليها رسوم صالة فخمة، ما حطيتهاش افتراضيًا.
 - `CHECK_EVERY_MIN`: الفاصل بين كل جولة بالدقائق. الأقل المسموح 30. مش أنصح بأقل من 60 عشان الحساب ما يتقفلش.
@@ -62,8 +62,8 @@ Setup (Windows):
 1. Install Python 3.11+ (tick "Add to PATH") and Google Chrome.
 2. In the tool folder run: `pip install -r requirements.txt` then `playwright install chrome`.
 3. Optional Telegram: create a bot with @BotFather, then `setx TG_BOT_TOKEN "..."` and `setx TG_CHAT_ID "..."`, and reopen the terminal.
-4. Run `python bls_watch.py`, log in by hand in the Chrome window with your own BLS account, leave it open.
+4. Run `python firoo_bls.py`, log in by hand in the Chrome window with your own BLS account, leave it open.
 
-Edit locations, categories, interval and active hours at the top of `bls_watch.py`. Minimum interval is 30 minutes.
+Edit locations, categories, interval and active hours at the top of `firoo_bls.py`. Minimum interval is 30 minutes.
 
 Limits: sessions expire, so you will need to log in or solve the grid by hand now and then. The PC must stay on. The site can change and break the script. Not tested end to end on a real PC yet. Unofficial, use at your own risk and follow the site terms.
